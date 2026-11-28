@@ -1,19 +1,15 @@
 relationship Date
 	fromColumn: FactFlights.FlightDate
 	toColumn: DimDate.Date
-	crossFilteringBehavior: oneDirection
 
 relationship Airline
 	fromColumn: FactFlights.DOT_ID_Reporting_Airline
 	toColumn: DimAirline.DOT_ID_Reporting_Airline
-	crossFilteringBehavior: oneDirection
 
 relationship Origin
 	fromColumn: FactFlights.OriginAirportID
 	toColumn: DimOriginAirport.OriginAirportID
-	crossFilteringBehavior: oneDirection
 
 relationship Destination
 	fromColumn: FactFlights.DestAirportID
 	toColumn: DimDestinationAirport.DestAirportID
-	crossFilteringBehavior: oneDirection

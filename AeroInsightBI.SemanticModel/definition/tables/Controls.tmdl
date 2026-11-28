@@ -1,11 +1,12 @@
 table Controls
+	lineageTag: 56ad5edc-6669-4643-ad39-fe24e5d13f54
 
 	column MinimumFlights
 		dataType: int64
-		sourceColumn: MinimumFlights
+		lineageTag: 0cb6eb04-bcb0-4969-8a0c-7e9e056da296
 		summarizeBy: none
+		sourceColumn: MinimumFlights
 
 	partition Controls = m
 		mode: import
-		source =
-				#table(type table [MinimumFlights=Int64.Type],{{100},{500},{1000},{5000}})
+		source = #table(type table [MinimumFlights=Int64.Type],{{100},{500},{1000},{5000}})

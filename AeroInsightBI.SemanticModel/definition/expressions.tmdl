@@ -1,5 +1,5 @@
-expression pDataFolder =
-		"C:/Data/AeroInsightBI/2025" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression pDataFolder = "C:/Data/AeroInsightBI/2025" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f8656ecf-4552-405f-9733-91f50e2e68b3
 
 expression RawFlights =
 		let
@@ -20,5 +20,4 @@ expression RawFlights =
 		    Standardized = Table.TransformColumns(Typed,List.Transform({"Reporting_Airline","Origin","Dest"},each {_,(x)=>if x=null then null else Text.Upper(Text.Trim(x)),type text}))
 		in
 		    Standardized
-		
-
+	lineageTag: 5bcd23f0-02e8-48d3-ae39-84bc482d9941

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "carrier_trend",
   "position": {
     "x": 24,
     "y": 606,
-    "width": 1392,
-    "height": 230,
     "z": 22,
+    "height": 230,
+    "width": 1392,
     "tabOrder": 23
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimDate.MonthYear",
-              "nativeQueryRef": "MonthYear"
+              "nativeQueryRef": "MonthYear",
+              "active": true
             }
           ]
         },
@@ -129,6 +130,33 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'kpi_tooltip'"
                 }
               }
             }

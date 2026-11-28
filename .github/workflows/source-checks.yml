@@ -17,6 +17,8 @@ jobs:
         run: node --check scripts/build_project.mjs
       - name: Validate report generator syntax
         run: node --check scripts/build_report.mjs
+      - name: Validate report enhancements syntax
+        run: node --check scripts/enhance_report.mjs
       - name: Source metadata and reconciliation
         shell: pwsh
         run: |

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "carrier_comparison",
   "position": {
     "x": 864,
     "y": 350,
-    "width": 552,
-    "height": 320,
     "z": 12,
+    "height": 320,
+    "width": 552,
     "tabOrder": 13
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimAirline.Reporting_Airline",
-              "nativeQueryRef": "Reporting_Airline"
+              "nativeQueryRef": "Reporting_Airline",
+              "active": true
             }
           ]
         },
@@ -115,6 +116,33 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'kpi_tooltip'"
                 }
               }
             }

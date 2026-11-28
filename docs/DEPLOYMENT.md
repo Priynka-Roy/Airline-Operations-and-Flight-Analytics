@@ -2,6 +2,8 @@
 
 Primary delivery is the genuine Desktop-created `AeroInsightBI.pbip` plus its semantic-model and report folders. Source publication to GitHub is authorized. Power BI Service publication and public Publish to web remain separate approval-gated steps.
 
+On 2026-11-29 Desktop successfully exported a populated `AeroInsightBI.pbix` to the local project root through Save As. Initial size: 120,185,111 bytes (about 114.6 MiB). It is ignored by Git and has not been uploaded as a release asset. The public repository contains the reproducible PBIP source, metadata, aggregate validation outputs, a 120-row public-data sample and authentic screenshots; raw monthly CSVs and the import cache are excluded. A fresh source checkout requires local data binding and refresh.
+
 Official references checked 2026-11-28:
 - https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview
 - https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report

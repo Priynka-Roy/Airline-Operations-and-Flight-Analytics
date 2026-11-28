@@ -14,14 +14,21 @@ tests/test_reference.ps1 passed 16 checks of counts, signed/positive delays, att
 
 The standalone tests/fixture.dax query was actually executed on a local Power BI Analysis Services endpoint through Microsoft's official ADOMD client 19.120.1 downloaded from NuGet. Actual results in data/reference/dax_fixture_actual.json: 8 total; 5 eligible; 3 on time; 2 delayed 15+; on-time rate .6; mean signed delay 12.8; positive minutes 74; zero-denominator result BLANK. This verifies the fixture's DAX semantics, not every production measure.
 
-## Native model status
+## Production model validation
 
-The starting PBIP was saved by Power BI Desktop 2.160.1151.0, using native TMDL/PBIR. The externally edited star model, measures and primary report pages loaded into Desktop. A full Power Query refresh was initiated through the ribbon. Subsequent native window captures became entirely black, blocking visual inspection and completion of the refresh workflow. The latest annual DAX query returned BLANK for all model measures: **the full-data model is not yet certified as refreshed or reconciled**. These blanks are not zero flights and do not invalidate the independent source totals.
+The native project loaded and refreshed in Desktop 2.160.1151.0. Production queries ran through Microsoft's official ADOMD client on the local read-only Analysis Services endpoint. The saved import cache was about 120 MB. Endpoint ports are ephemeral.
 
-The built-in plugin's default ADOMD discovery did not support the protected Store installation's client assembly. Downloading Microsoft's official NuGet ADOMD package enabled read-only queries. Multiple Desktop endpoints were detected and tested only to identify the AeroInsight model; the initial endpoint was empty. Local endpoint numbers are ephemeral and not reusable configuration.
+- scripts/validate_model.ps1: **201 checks passed**, reconciling annual, monthly and carrier metrics against independently audited CSV aggregates.
+- tests/check_integrity_and_ranks.ps1: **39 checks passed** for dimensions, foreign-key coverage, independent controls, empty denominators, 14 carrier ranks and ten route rates/counts under a 1000-flight threshold.
+- Dimension rows/distinct keys: dates 365/365; carriers 14/14; origins 352/352; destinations 352/352. No orphan date, carrier, origin or destination keys.
+- Independent control context: minimum 500 and Top N 20 coexist without restricting each other. No-eligible punctuality returns BLANK. January previous-month rate is BLANK; February correctly compares with January.
 
-## Remaining release gates
+Annual actuals: 7,001,619 flights; 102,876 cancellations; 19,258 diversions; 6,879,484 eligible arrivals; 5,344,846 on time; 1,534,638 delayed 15+; on-time rate 0.7769254205693334; mean signed delay 8.504503680799315 minutes; positive minutes 118,781,929.
 
-Restore the visible Desktop window, apply the latest definitions (including independent threshold/Top-N tables), complete Refresh and inspect any error details. Run tests/annual.dax on the refreshed model and compare every numerator, denominator, signed/positive sum and cause sum to annual_reference.csv. Require exact counts and tolerance 1e-6 for numeric sums.
+Actual DAX outputs are in data/reference/dax_*_actual.json; check-by-check evidence is in model_reconciliation.csv and integrity_and_rank_checks.csv. Both production suites passed again after the model was closed and reopened.
 
-Then compare monthly totals and carrier totals; test January previous-month BLANK, February versus January and explicit month filtering. Exercise carrier and route ranks under multiple filters and independent parameter choices. Check zero-eligible contexts, dimension uniqueness, foreign-key coverage, cross-filtering, drill-through, tooltips and reset behavior. Measure refresh time, import cache size and representative visual response times. Capture screenshots only after real values render. No live report screenshot or performance certification is claimed while these gates remain open.
+## Native interaction evidence
+
+All five primary pages rendered populated values. Airport month selection changed total flights from 7,001,619 to January's 539,747; Reset airports restored the annual total. The corrected reset state targets only slicers and preserves route visual filtering. Route drill-through opened ABE → BNA with 67 flights and matching filtered monthly charts. Top-N rows now use an explicit nonblank measure filter and rank ordering; merely showing a blank Top-N measure beside populated counts was insufficient.
+
+Authentic screenshots of the five pages and drill-through are in screenshots/. Tooltip hover, conditional cell colors, all other page resets and controlled refresh/latency benchmarks remain unverified. No public Service deployment is claimed. Plugin offline review ran locally; its heuristic readiness scores are not independent certification and were not substituted for the executed production tests.

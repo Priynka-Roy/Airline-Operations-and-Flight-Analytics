@@ -1,22 +1,25 @@
 table DimDestinationAirport
+	lineageTag: 128ac5ee-5e9e-431d-8379-97b8a2ba9748
 
 	column DestAirportID
 		dataType: int64
-		sourceColumn: DestAirportID
-		summarizeBy: none
 		isHidden
+		lineageTag: 401d798d-7e98-4d6e-85f5-abc43b758b8d
+		summarizeBy: none
+		sourceColumn: DestAirportID
 
 	column Dest
 		dataType: string
-		sourceColumn: Dest
+		lineageTag: f19a0ec6-4df3-4afb-9540-23c411a9598d
 		summarizeBy: none
+		sourceColumn: Dest
 
 	column DestCityName
 		dataType: string
-		sourceColumn: DestCityName
+		lineageTag: 490f81a5-ba60-4f65-98cf-01f5ce709b9a
 		summarizeBy: none
+		sourceColumn: DestCityName
 
 	partition DimDestinationAirport = m
 		mode: import
-		source =
-				let S=Table.SelectColumns(RawFlights,{"DestAirportID","Dest","DestCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DestAirportID"})) then error "Ambiguous destination labels" else D in Checked
+		source = let S=Table.SelectColumns(RawFlights,{"DestAirportID","Dest","DestCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DestAirportID"})) then error "Ambiguous destination labels" else D in Checked

@@ -1,54 +1,64 @@
 table DimDate
+	lineageTag: e39b000f-75ac-4a13-a2df-40e16fc9625e
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
-		sourceColumn: Date
-		summarizeBy: none
 		isKey
 		formatString: yyyy-MM-dd
+		lineageTag: 52734921-9120-4207-a091-e5654cabd8f0
+		summarizeBy: none
+		sourceColumn: Date
 
 	column Year
 		dataType: int64
-		sourceColumn: Year
+		lineageTag: 1e717df8-0860-437e-be62-55d1500d3b0a
 		summarizeBy: none
+		sourceColumn: Year
 
 	column Quarter
 		dataType: string
-		sourceColumn: Quarter
+		lineageTag: ba47a1c2-e1f7-4cd6-89d6-acb2e825d978
 		summarizeBy: none
+		sourceColumn: Quarter
 
 	column MonthNumber
 		dataType: int64
-		sourceColumn: MonthNumber
+		lineageTag: d8986c59-3de3-490e-915f-fbaf35634342
 		summarizeBy: none
+		sourceColumn: MonthNumber
 
 	column Month
 		dataType: string
-		sourceColumn: Month
+		lineageTag: a4ce4940-539d-4981-a3ce-25a483c1ccbc
 		summarizeBy: none
+		sourceColumn: Month
 		sortByColumn: MonthNumber
 
 	column MonthYear
 		dataType: string
-		sourceColumn: MonthYear
+		lineageTag: 01978f14-aead-42de-bbd1-4e25fee05766
 		summarizeBy: none
+		sourceColumn: MonthYear
 
 	column DayOfWeekNumber
 		dataType: int64
-		sourceColumn: DayOfWeekNumber
+		lineageTag: 0fa9b3a7-a8e4-4a88-9cf9-d6d1b07e6c6f
 		summarizeBy: none
+		sourceColumn: DayOfWeekNumber
 
 	column DayOfWeek
 		dataType: string
-		sourceColumn: DayOfWeek
+		lineageTag: 17b1b102-a3eb-4bca-9257-c0db9cf4ead3
 		summarizeBy: none
+		sourceColumn: DayOfWeek
 		sortByColumn: DayOfWeekNumber
 
 	column IsWeekend
 		dataType: boolean
-		sourceColumn: IsWeekend
+		lineageTag: 8648ae25-8c13-4d22-aac6-08960df33cd1
 		summarizeBy: none
+		sourceColumn: IsWeekend
 
 	partition DimDate = m
 		mode: import
@@ -65,4 +75,3 @@ table DimDate
 				    DN=Table.AddColumn(D,"DayOfWeek",each Date.DayOfWeekName([Date],"en-US"),type text),
 				    W=Table.AddColumn(DN,"IsWeekend",each [DayOfWeekNumber]>=6,type logical)
 				in W
-				

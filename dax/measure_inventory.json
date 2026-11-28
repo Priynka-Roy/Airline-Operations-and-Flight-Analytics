@@ -196,5 +196,11 @@
     "dax": "\"AeroInsight BI | BTS Reporting Carrier | 2025 | \" & FORMAT([Total Flights],\"#,0\") & \" reported flights\"",
     "format": "",
     "folder": "Report context"
+  },
+  {
+    "name": "Punctuality Color",
+    "dax": "SWITCH(TRUE(), ISBLANK([On-Time Arrival %]), \"#eef2f6\", [On-Time Arrival %] < 0.75, \"#fff0cc\", [On-Time Arrival %] < 0.85, \"#e5effa\", \"#d8f1eb\")",
+    "format": "",
+    "folder": "Report context"
   }
 ]

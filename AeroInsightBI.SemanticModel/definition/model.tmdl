@@ -11,10 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref cultureInfo en-GB
-
-
-
+annotation PBI_QueryOrder = ["FactFlights","DimDate","DimAirline","DimOriginAirport","DimDestinationAirport","Controls","pDataFolder","RawFlights"]
 
 ref table FactFlights
 ref table DimDate
@@ -24,5 +21,4 @@ ref table DimDestinationAirport
 ref table Controls
 ref table TopNChoice
 
-ref expression pDataFolder
-ref expression RawFlights
+ref cultureInfo en-GB

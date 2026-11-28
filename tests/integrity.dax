@@ -1,0 +1,12 @@
+EVALUATE ROW(
+ "OrphanDates",COUNTROWS(EXCEPT(VALUES(FactFlights[FlightDate]),VALUES(DimDate[Date]))),
+ "OrphanCarriers",COUNTROWS(EXCEPT(VALUES(FactFlights[DOT_ID_Reporting_Airline]),VALUES(DimAirline[DOT_ID_Reporting_Airline]))),
+ "OrphanOrigins",COUNTROWS(EXCEPT(VALUES(FactFlights[OriginAirportID]),VALUES(DimOriginAirport[OriginAirportID]))),
+ "OrphanDestinations",COUNTROWS(EXCEPT(VALUES(FactFlights[DestAirportID]),VALUES(DimDestinationAirport[DestAirportID]))),
+ "DateRows",COUNTROWS(DimDate),"DateKeys",DISTINCTCOUNT(DimDate[Date]),
+ "CarrierRows",COUNTROWS(DimAirline),"CarrierKeys",DISTINCTCOUNT(DimAirline[DOT_ID_Reporting_Airline]),
+ "OriginRows",COUNTROWS(DimOriginAirport),"OriginKeys",DISTINCTCOUNT(DimOriginAirport[OriginAirportID]),
+ "DestinationRows",COUNTROWS(DimDestinationAirport),"DestinationKeys",DISTINCTCOUNT(DimDestinationAirport[DestAirportID]),
+ "Threshold500WithTop20",CALCULATE([Minimum Flight Threshold],TREATAS({500},Controls[MinimumFlights]),TREATAS({20},TopNChoice[TopN])),
+ "Top20WithThreshold500",CALCULATE([Selected Top N],TREATAS({500},Controls[MinimumFlights]),TREATAS({20},TopNChoice[TopN])),
+ "NoEligiblePunctuality",CALCULATE([On-Time Arrival %],FactFlights[Cancelled]=1))

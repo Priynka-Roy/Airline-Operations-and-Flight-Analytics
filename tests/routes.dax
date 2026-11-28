@@ -1,0 +1,7 @@
+EVALUATE CALCULATETABLE(
+ TOPN(10,FILTER(SUMMARIZECOLUMNS(FactFlights[Route],
+  "Eligible",[Arrival-Eligible Flights],"Rate",[Arrival Delay 15+ %],
+  "Rank",[Route Disruption Rank],"TopRate",[Top Route Delay %]),[Eligible]>=1000),
+ [Rate],DESC,FactFlights[Route],ASC),
+ TREATAS({1000},Controls[MinimumFlights]),TREATAS({10},TopNChoice[TopN]))
+ORDER BY [Rate] DESC,FactFlights[Route]

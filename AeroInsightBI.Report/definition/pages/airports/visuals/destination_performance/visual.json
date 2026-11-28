@@ -145,6 +145,33 @@
           }
         }
       ]
+    },
+    "objects": {
+      "values": [
+        {
+          "selector": {
+            "metadata": "FactFlights.On-Time Arrival %"
+          },
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactFlights"
+                        }
+                      },
+                      "Property": "Punctuality Color"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "topn",
   "position": {
     "x": 284,
     "y": 508,
-    "width": 200,
-    "height": 90,
     "z": 33,
+    "height": 90,
+    "width": 200,
     "tabOrder": 34
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "TopNChoice.TopN",
-              "nativeQueryRef": "TopN"
+              "nativeQueryRef": "TopN",
+              "active": true
             }
           ]
         }

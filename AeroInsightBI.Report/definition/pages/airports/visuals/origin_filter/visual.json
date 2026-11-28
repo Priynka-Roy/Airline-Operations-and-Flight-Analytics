@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "origin_filter",
   "position": {
     "x": 724,
     "y": 116,
-    "width": 330,
-    "height": 90,
     "z": 28,
+    "height": 90,
+    "width": 330,
     "tabOrder": 29
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimOriginAirport.Origin",
-              "nativeQueryRef": "Origin"
+              "nativeQueryRef": "Origin",
+              "active": true
             }
           ]
         }

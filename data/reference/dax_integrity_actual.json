@@ -1,0 +1,17 @@
+{
+  "[OrphanDates]": null,
+  "[OrphanCarriers]": null,
+  "[OrphanOrigins]": null,
+  "[OrphanDestinations]": null,
+  "[DateRows]": 365,
+  "[DateKeys]": 365,
+  "[CarrierRows]": 14,
+  "[CarrierKeys]": 14,
+  "[OriginRows]": 352,
+  "[OriginKeys]": 352,
+  "[DestinationRows]": 352,
+  "[DestinationKeys]": 352,
+  "[Threshold500WithTop20]": 500,
+  "[Top20WithThreshold500]": 20,
+  "[NoEligiblePunctuality]": null
+}

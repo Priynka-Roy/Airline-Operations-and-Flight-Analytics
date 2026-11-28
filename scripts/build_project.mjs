@@ -45,6 +45,7 @@ add('Carrier Rank','VAR CurrentRate=[On-Time Arrival %] RETURN IF([Arrival-Eligi
 add('Route Disruption Rank','VAR CurrentRate=[Arrival Delay 15+ %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate),RANKX(FILTER(ALLSELECTED(FactFlights[Route]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[Arrival Delay 15+ %],CurrentRate,DESC,DENSE))');
 add('Top Route Delay %','IF([Route Disruption Rank]<=[Selected Top N] && NOT ISBLANK([Route Disruption Rank]),[Arrival Delay 15+ %])','0.0%');
 add('Report Scope','"AeroInsight BI | BTS Reporting Carrier | 2025 | " & FORMAT([Total Flights],"#,0") & " reported flights"','', 'Report context');
+add('Punctuality Color','SWITCH(TRUE(), ISBLANK([On-Time Arrival %]), "#eef2f6", [On-Time Arrival %] < 0.75, "#fff0cc", [On-Time Arrival %] < 0.85, "#e5effa", "#d8f1eb")','', 'Report context');
 for(const [table,cols] of Object.entries(fields)){
  let text=`table ${table}\n`;
  if(table==='DimDate')text+='\tdataCategory: Time\n';
@@ -63,6 +64,7 @@ for(const [table,cols] of Object.entries(fields)){
 const rels=[['Date','FlightDate','DimDate','Date'],['Airline','DOT_ID_Reporting_Airline','DimAirline','DOT_ID_Reporting_Airline'],['Origin','OriginAirportID','DimOriginAirport','OriginAirportID'],['Destination','DestAirportID','DimDestinationAirport','DestAirportID']];
 write(model+'/relationships.tmdl',rels.map(([n,c,t,k])=>`relationship ${n}\n\tfromColumn: FactFlights.${c}\n\ttoColumn: ${t}.${k}\n\tcrossFilteringBehavior: oneDirection\n`).join('\n'));
 let base=read(model+'/model.tmdl').split('ref table')[0].replace('annotation __PBI_TimeIntelligenceEnabled = 1','annotation __PBI_TimeIntelligenceEnabled = 0');
-base+='\n'+Object.keys(fields).map(t=>`ref table ${t}`).join('\n')+'\n\nref expression pDataFolder\nref expression RawFlights\n';write(model+'/model.tmdl',base);
+base=base.replace(/^ref cultureInfo en-GB\s*$/gm,'');
+base+='\n'+Object.keys(fields).map(t=>`ref table ${t}`).join('\n')+'\n\nref expression pDataFolder\nref expression RawFlights\nref cultureInfo en-GB\n';write(model+'/model.tmdl',base);
 write('dax/measures.dax',measures.map(m=>`// ${m.folder}\n${m.name} = ${m.dax}\n`).join('\n'));json('dax/measure_inventory.json',measures);
 console.log(`Generated ${Object.keys(fields).length} tables and ${measures.length} explicit measures. Local data binding: ${local}.`);

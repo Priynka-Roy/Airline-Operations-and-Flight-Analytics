@@ -1,13 +1,13 @@
-# Internal five-perspective review
+# Internal implementation review
 
-This is a structured internal self-review, not external certification.
+This is an internal self-review, not external certification. Reviewed 2026-11-29.
 
-| Perspective | Review and disposition |
+| Perspective | Evidence and limits |
 |---|---|
-| Senior Power BI engineer | Native Desktop-created PBIP and documented TMDL/PBIR extensions. Five analytical tables plus two independent parameter tables. Single-direction star relationships and explicit measures. Full refresh/model reconciliation still blocks release. |
-| Airline operations analyst | Correct reporting-carrier scope, signed early arrivals, 15-minute arrival boundary and separate disruption denominators. Observed patterns separated from causal hypotheses. No savings asserted. |
-| Data quality engineer | Twelve official files, hashes and schemas; complete source row reconciliation; no silent deduplication. One completed missing-arrival record explicitly flagged. All late eligible cause fields populated. Broader outlier and dimension-integrity certification remains pending. |
-| UI/UX designer | Five planned native report pages with consistent hierarchy and metric captions. Independent Top-N/threshold selectors fixed a cross-restriction issue in the initial paired control table. Screen-capture failure prevents authentic final readability and interaction sign-off. |
-| Technical hiring manager | Source-backed findings, transparent testing status, reproducibility instructions and practical interview explanations. A working refreshed report and genuine screenshots are required before presenting the project as complete. |
+| Power BI engineering | Genuine Desktop-created and native-saved PBIP; seven-table star model; 34 explicit measures. Production annual/monthly/carrier reconciliation and integrity/rank suites pass 240 checks. |
+| Airline operations | Reporting-carrier scope, signed early arrivals, exact 15-minute boundary and distinct disruption denominators. Reported attribution and observed patterns are not causal proof. |
+| Data quality | Twelve source hashes/schemas; full row reconciliation; one completed missing-arrival record retained. Dimensions are unique and fact keys have full coverage. No outlier removal. |
+| UI and interactions | Five populated pages inspected and captured. January filter, airport reset and route drill-through exercised. Explicit Top-N visual filter fixed during review. Tooltip hover, visible cell colors and other reset buttons remain unverified. |
+| Portfolio | Public source, reproducible ETL, independent audit, actual production DAX outputs and genuine screenshots. No invented impact or live demo URL; existing portfolio untouched. |
 
-No incomplete check has been marked successful merely because a script exists. The final report must distinguish verified raw-source aggregates from model results. Continue from the documented release gates after Desktop access is restored.
+Plugin offline review ran locally. Its heuristic readiness output did not include the full live evidence and is not an external sign-off. No performance benchmark or public Power BI deployment is claimed.

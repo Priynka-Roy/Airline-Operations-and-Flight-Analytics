@@ -1,356 +1,431 @@
 table FactFlights
-
-	column FlightDate
-		dataType: dateTime
-		sourceColumn: FlightDate
-		summarizeBy: none
-
-	column Reporting_Airline
-		dataType: string
-		sourceColumn: Reporting_Airline
-		summarizeBy: none
-
-	column DOT_ID_Reporting_Airline
-		dataType: int64
-		sourceColumn: DOT_ID_Reporting_Airline
-		summarizeBy: none
-
-	column Flight_Number_Reporting_Airline
-		dataType: string
-		sourceColumn: Flight_Number_Reporting_Airline
-		summarizeBy: none
-
-	column Origin
-		dataType: string
-		sourceColumn: Origin
-		summarizeBy: none
-
-	column OriginAirportID
-		dataType: int64
-		sourceColumn: OriginAirportID
-		summarizeBy: none
-		isHidden
-
-	column Dest
-		dataType: string
-		sourceColumn: Dest
-		summarizeBy: none
-
-	column DestAirportID
-		dataType: int64
-		sourceColumn: DestAirportID
-		summarizeBy: none
-		isHidden
-
-	column CRSDepTime
-		dataType: int64
-		sourceColumn: CRSDepTime
-		summarizeBy: none
-
-	column CRSArrTime
-		dataType: int64
-		sourceColumn: CRSArrTime
-		summarizeBy: none
-
-	column DepTime
-		dataType: int64
-		sourceColumn: DepTime
-		summarizeBy: none
-
-	column ArrTime
-		dataType: int64
-		sourceColumn: ArrTime
-		summarizeBy: none
-
-	column DepDelay
-		dataType: double
-		sourceColumn: DepDelay
-		summarizeBy: none
-
-	column ArrDelay
-		dataType: double
-		sourceColumn: ArrDelay
-		summarizeBy: none
-
-	column DepDel15
-		dataType: int64
-		sourceColumn: DepDel15
-		summarizeBy: none
-
-	column ArrDel15
-		dataType: int64
-		sourceColumn: ArrDel15
-		summarizeBy: none
-
-	column Cancelled
-		dataType: int64
-		sourceColumn: Cancelled
-		summarizeBy: none
-
-	column CancellationCode
-		dataType: string
-		sourceColumn: CancellationCode
-		summarizeBy: none
-
-	column Diverted
-		dataType: int64
-		sourceColumn: Diverted
-		summarizeBy: none
-
-	column CarrierDelay
-		dataType: double
-		sourceColumn: CarrierDelay
-		summarizeBy: none
-
-	column WeatherDelay
-		dataType: double
-		sourceColumn: WeatherDelay
-		summarizeBy: none
-
-	column NASDelay
-		dataType: double
-		sourceColumn: NASDelay
-		summarizeBy: none
-
-	column SecurityDelay
-		dataType: double
-		sourceColumn: SecurityDelay
-		summarizeBy: none
-
-	column LateAircraftDelay
-		dataType: double
-		sourceColumn: LateAircraftDelay
-		summarizeBy: none
-
-	column Distance
-		dataType: double
-		sourceColumn: Distance
-		summarizeBy: none
-
-	column AirTime
-		dataType: double
-		sourceColumn: AirTime
-		summarizeBy: none
-
-	column SourceFile
-		dataType: string
-		sourceColumn: SourceFile
-		summarizeBy: none
-		isHidden
-
-	column IsValidRecord
-		dataType: boolean
-		sourceColumn: IsValidRecord
-		summarizeBy: none
-		isHidden
-
-	column IsCompleted
-		dataType: boolean
-		sourceColumn: IsCompleted
-		summarizeBy: none
-		isHidden
-
-	column IsArrivalEligible
-		dataType: boolean
-		sourceColumn: IsArrivalEligible
-		summarizeBy: none
-		isHidden
-
-	column PositiveArrivalDelay
-		dataType: double
-		sourceColumn: PositiveArrivalDelay
-		summarizeBy: none
-
-	column FlightStatus
-		dataType: string
-		sourceColumn: FlightStatus
-		summarizeBy: none
-
-	column IsCauseEligible
-		dataType: boolean
-		sourceColumn: IsCauseEligible
-		summarizeBy: none
-		isHidden
-
-	column HasCompleteCauseData
-		dataType: boolean
-		sourceColumn: HasCompleteCauseData
-		summarizeBy: none
-		isHidden
-
-	column Route
-		dataType: string
-		sourceColumn: Route
-		summarizeBy: none
-
-	column DepartureTimeBand
-		dataType: string
-		sourceColumn: DepartureTimeBand
-		summarizeBy: none
+	lineageTag: 2c940485-0c66-44a9-9396-83753ac688d1
 
 	/// Operations: Total Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Flights' = COALESCE(COUNTROWS(FactFlights),0)
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: f4d60f88-8817-4159-a9b5-eecf775bd003
 
 	/// Operations: Completed Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Completed Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCompleted] = TRUE()))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 354d4039-09c3-45ab-bf08-1f6b6da297f2
 
 	/// Operations: Cancelled Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Cancelled Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Cancelled] = 1))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 0e841462-82cc-4430-b320-aeec807b2c4c
 
 	/// Operations: Diverted Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Diverted Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Diverted] = 1))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: f7efd959-b506-4195-96b3-ec757daf6a1b
 
 	/// Operations: Arrival-Eligible Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Arrival-Eligible Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 1ef5cdee-6b9a-46ce-9a01-1a96e3e63067
 
 	/// Operations: On-Time Arrivals. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'On-Time Arrivals' = CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] < 15))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: c51c94ce-1109-4bde-a51a-b489902c8de5
 
 	/// Operations: Arrival Delays 15+ Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Arrival Delays 15+ Minutes' = CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] >= 15))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: d4a670ca-e9cb-4826-812c-f0d2e1a87c36
 
 	/// Operations: On-Time Arrival %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'On-Time Arrival %' = DIVIDE([On-Time Arrivals],[Arrival-Eligible Flights])
-		displayFolder: Operations
 		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 4301149d-172a-423b-b72e-cd788e83356c
 
 	/// Operations: Arrival Delay 15+ %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Arrival Delay 15+ %' = DIVIDE([Arrival Delays 15+ Minutes],[Arrival-Eligible Flights])
-		displayFolder: Operations
 		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 7476a17e-ffe4-4c22-9f3d-801a41b083ff
 
 	/// Operations: Cancellation %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Cancellation %' = DIVIDE([Cancelled Flights],[Total Flights])
-		displayFolder: Operations
 		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 1bb0971b-e991-42f8-b9fe-a1a744137c7e
 
 	/// Operations: Diversion %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Diversion %' = DIVIDE([Diverted Flights],[Total Flights])
-		displayFolder: Operations
 		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 10bab75f-0538-42b5-ad9d-d167cae3d571
 
 	/// Operations: Average Arrival Delay. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Average Arrival Delay' = CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))
-		displayFolder: Operations
 		formatString: 0.0
+		displayFolder: Operations
+		lineageTag: dbb39dd9-d0c8-4529-bb58-3b4b714c0811
 
 	/// Operations: Average Positive Arrival Delay. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Average Positive Arrival Delay' = CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()), KEEPFILTERS(FactFlights[ArrDelay] > 0))
-		displayFolder: Operations
 		formatString: 0.0
+		displayFolder: Operations
+		lineageTag: bfd46ea8-eaad-465c-abb9-2d54b752c488
 
 	/// Operations: Total Arrival Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Arrival Delay Minutes' = SUM(FactFlights[PositiveArrivalDelay])
-		displayFolder: Operations
 		formatString: #,0.0
+		displayFolder: Operations
+		lineageTag: 0853efcc-3ce5-4960-acf0-01fc0edc5344
 
 	/// Operations: Missing Arrival Delay Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Missing Arrival Delay Flights' = CALCULATE([Completed Flights], KEEPFILTERS(ISBLANK(FactFlights[ArrDelay])))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: cc545e89-f366-46d9-b9c7-9c61f6d9deaa
 
 	/// Operations: Invalid Records. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Invalid Records' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsValidRecord] = FALSE()))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 0797f949-dd8f-4e45-a733-49b07993d079
 
 	/// Operations: Delay-Cause Eligible Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Delay-Cause Eligible Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: b4f84ac7-8ab5-4c89-9198-645851ca9ef3
 
 	/// Operations: Complete Delay-Cause Flights. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Complete Delay-Cause Flights' = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[HasCompleteCauseData] = TRUE()))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 56308bdb-b3e8-4794-8606-e958ed55910c
 
 	/// Reported attribution: Delay-Cause Completeness %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Delay-Cause Completeness %' = DIVIDE([Complete Delay-Cause Flights],[Delay-Cause Eligible Flights])
-		displayFolder: Reported attribution
 		formatString: 0.0%
+		displayFolder: Reported attribution
+		lineageTag: bc7b61a8-3c46-4334-a95d-768d68cfa663
 
 	/// Reported attribution: Total Carrier Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Carrier Delay Minutes' = CALCULATE(SUM(FactFlights[CarrierDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 280cfd8b-0674-470c-bed6-f95f894d8883
 
 	/// Reported attribution: Total Weather Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Weather Delay Minutes' = CALCULATE(SUM(FactFlights[WeatherDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 7d46a91d-d47c-44ee-82cc-fa6f60ae57f9
 
 	/// Reported attribution: Total NAS Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total NAS Delay Minutes' = CALCULATE(SUM(FactFlights[NASDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 889648c6-e15e-496c-98cd-cd0b0eaff5b7
 
 	/// Reported attribution: Total Security Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Security Delay Minutes' = CALCULATE(SUM(FactFlights[SecurityDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 1492065c-7141-4f15-97b7-6ff22abacd36
 
 	/// Reported attribution: Total Late Aircraft Delay Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Late Aircraft Delay Minutes' = CALCULATE(SUM(FactFlights[LateAircraftDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 953f36ba-1080-48b9-aa5c-09e7d782a223
 
 	/// Reported attribution: Total Reported Delay-Cause Minutes. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Total Reported Delay-Cause Minutes' = [Total Carrier Delay Minutes]+[Total Weather Delay Minutes]+[Total NAS Delay Minutes]+[Total Security Delay Minutes]+[Total Late Aircraft Delay Minutes]
-		displayFolder: Reported attribution
 		formatString: #,0.0
+		displayFolder: Reported attribution
+		lineageTag: 3063a102-828e-4aeb-9c77-ae1afd5d8e53
 
 	/// Time intelligence: Previous Month On-Time %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Previous Month On-Time %' = CALCULATE([On-Time Arrival %], DATEADD(DimDate[Date], -1, MONTH))
-		displayFolder: Time intelligence
 		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: 0ffc955a-a161-4ec1-b78e-d385ea251443
 
 	/// Time intelligence: On-Time MoM pp. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'On-Time MoM pp' = VAR Previous = [Previous Month On-Time %] RETURN IF(NOT ISBLANK(Previous) && NOT ISBLANK([On-Time Arrival %]),100*([On-Time Arrival %]-Previous))
-		displayFolder: Time intelligence
 		formatString: 0.0 "pp"
+		displayFolder: Time intelligence
+		lineageTag: 48cb2de5-8a64-4712-b7b1-95673332f1cb
 
 	/// Operations: Minimum Flight Threshold. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Minimum Flight Threshold' = SELECTEDVALUE(Controls[MinimumFlights],100)
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 568326ac-eb4a-4a7b-ab3a-cdb0931bbe11
 
 	/// Operations: Selected Top N. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Selected Top N' = SELECTEDVALUE(TopNChoice[TopN],10)
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: 690af652-00b5-4196-a1c4-c9c4a8509c3d
 
 	/// Operations: Carrier Rank. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Carrier Rank' = VAR CurrentRate=[On-Time Arrival %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate), RANKX(FILTER(ALLSELECTED(DimAirline[Reporting_Airline]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[On-Time Arrival %],CurrentRate,DESC,DENSE))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: e3cc38cb-652d-4443-a386-d0bfd3d4b4ce
 
 	/// Operations: Route Disruption Rank. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Route Disruption Rank' = VAR CurrentRate=[Arrival Delay 15+ %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate),RANKX(FILTER(ALLSELECTED(FactFlights[Route]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[Arrival Delay 15+ %],CurrentRate,DESC,DENSE))
-		displayFolder: Operations
 		formatString: #,0
+		displayFolder: Operations
+		lineageTag: bd7f5d68-397c-48de-b130-09c574408c1d
 
 	/// Operations: Top Route Delay %. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Top Route Delay %' = IF([Route Disruption Rank]<=[Selected Top N] && NOT ISBLANK([Route Disruption Rank]),[Arrival Delay 15+ %])
-		displayFolder: Operations
 		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 59546b2d-2426-4ef3-bc2e-0fc12bbd4b7d
 
 	/// Report context: Report Scope. See docs/KPI_DEFINITIONS.md for population and units.
 	measure 'Report Scope' = "AeroInsight BI | BTS Reporting Carrier | 2025 | " & FORMAT([Total Flights],"#,0") & " reported flights"
 		displayFolder: Report context
+		lineageTag: cd97decc-f4ed-4632-8dc4-01788bdd33cc
+
+	/// Report context: Punctuality Color. See docs/KPI_DEFINITIONS.md for population and units.
+	measure 'Punctuality Color' = SWITCH(TRUE(), ISBLANK([On-Time Arrival %]), "#eef2f6", [On-Time Arrival %] < 0.75, "#fff0cc", [On-Time Arrival %] < 0.85, "#e5effa", "#d8f1eb")
+		displayFolder: Report context
+		lineageTag: b5ff38a0-8c9e-45d5-bc98-e31daf7efb3c
+
+	column FlightDate
+		dataType: dateTime
+		lineageTag: 831ada12-104e-4217-8643-055866a5ec08
+		summarizeBy: none
+		sourceColumn: FlightDate
+
+	column Reporting_Airline
+		dataType: string
+		lineageTag: 4b68c271-8bef-4aff-8583-e3a06e4e8451
+		summarizeBy: none
+		sourceColumn: Reporting_Airline
+
+	column DOT_ID_Reporting_Airline
+		dataType: int64
+		lineageTag: 1da72773-f242-4942-a8a7-76ba1a4c5cf5
+		summarizeBy: none
+		sourceColumn: DOT_ID_Reporting_Airline
+
+	column Flight_Number_Reporting_Airline
+		dataType: string
+		lineageTag: 6b2be3a5-0766-4457-bfe1-a72428b40712
+		summarizeBy: none
+		sourceColumn: Flight_Number_Reporting_Airline
+
+	column Origin
+		dataType: string
+		lineageTag: 3f4fd4f2-8b6c-493c-bd55-906781eb62a6
+		summarizeBy: none
+		sourceColumn: Origin
+
+	column OriginAirportID
+		dataType: int64
+		isHidden
+		lineageTag: 2476090f-bd70-494d-a598-997f99a3a261
+		summarizeBy: none
+		sourceColumn: OriginAirportID
+
+	column Dest
+		dataType: string
+		lineageTag: db3a69d8-1c40-4fab-b7b5-135dc304f1e7
+		summarizeBy: none
+		sourceColumn: Dest
+
+	column DestAirportID
+		dataType: int64
+		isHidden
+		lineageTag: 662ad276-b63d-4888-b73c-e39871719c5d
+		summarizeBy: none
+		sourceColumn: DestAirportID
+
+	column CRSDepTime
+		dataType: int64
+		lineageTag: 8a3b8163-3ea5-40c8-bdda-a99e57b0e862
+		summarizeBy: none
+		sourceColumn: CRSDepTime
+
+	column CRSArrTime
+		dataType: int64
+		lineageTag: 1e43629f-7fb3-44b1-a51e-581a2a94ec3a
+		summarizeBy: none
+		sourceColumn: CRSArrTime
+
+	column DepTime
+		dataType: int64
+		lineageTag: 184c9de3-e3b5-4aee-9385-a2db6cd2d3e4
+		summarizeBy: none
+		sourceColumn: DepTime
+
+	column ArrTime
+		dataType: int64
+		lineageTag: bd92fa08-d547-441f-884e-8d51c31c6f51
+		summarizeBy: none
+		sourceColumn: ArrTime
+
+	column DepDelay
+		dataType: double
+		lineageTag: 8de24d1d-9c8a-4d90-bfd9-05f0510cae98
+		summarizeBy: none
+		sourceColumn: DepDelay
+
+	column ArrDelay
+		dataType: double
+		lineageTag: 9a445605-c8e9-440d-8cfc-f4ee32605876
+		summarizeBy: none
+		sourceColumn: ArrDelay
+
+	column DepDel15
+		dataType: int64
+		lineageTag: bb0f32f7-ea65-4339-8cc5-c2abe53ae05a
+		summarizeBy: none
+		sourceColumn: DepDel15
+
+	column ArrDel15
+		dataType: int64
+		lineageTag: 663b5331-a1e6-4710-9047-c11a0bae4f75
+		summarizeBy: none
+		sourceColumn: ArrDel15
+
+	column Cancelled
+		dataType: int64
+		lineageTag: 76373404-354b-4883-b113-00a177fadbc4
+		summarizeBy: none
+		sourceColumn: Cancelled
+
+	column CancellationCode
+		dataType: string
+		lineageTag: 08c0c630-af00-413a-9e81-f3d6ef0947a9
+		summarizeBy: none
+		sourceColumn: CancellationCode
+
+	column Diverted
+		dataType: int64
+		lineageTag: 20260293-4403-43a5-bf38-38d380d2f234
+		summarizeBy: none
+		sourceColumn: Diverted
+
+	column CarrierDelay
+		dataType: double
+		lineageTag: e64316d9-090f-4c38-8cc9-03bc0c5f14bd
+		summarizeBy: none
+		sourceColumn: CarrierDelay
+
+	column WeatherDelay
+		dataType: double
+		lineageTag: 42bc37a7-e390-4c30-ab77-b703e63e374b
+		summarizeBy: none
+		sourceColumn: WeatherDelay
+
+	column NASDelay
+		dataType: double
+		lineageTag: 25ff0e00-77bd-493a-80f2-1a362e43055e
+		summarizeBy: none
+		sourceColumn: NASDelay
+
+	column SecurityDelay
+		dataType: double
+		lineageTag: aad5c093-ae79-4d79-adaf-04c859b38b3c
+		summarizeBy: none
+		sourceColumn: SecurityDelay
+
+	column LateAircraftDelay
+		dataType: double
+		lineageTag: e0816040-436b-4b82-b180-8095f1e83cb0
+		summarizeBy: none
+		sourceColumn: LateAircraftDelay
+
+	column Distance
+		dataType: double
+		lineageTag: f1e31834-0be3-4f36-be32-b812dc259722
+		summarizeBy: none
+		sourceColumn: Distance
+
+	column AirTime
+		dataType: double
+		lineageTag: 33d4081e-6148-4666-a575-15ca4f7b242d
+		summarizeBy: none
+		sourceColumn: AirTime
+
+	column SourceFile
+		dataType: string
+		isHidden
+		lineageTag: 1042db5e-f428-4549-ae41-34bd9f513225
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+	column IsValidRecord
+		dataType: boolean
+		isHidden
+		lineageTag: 84ed1fc9-7bf9-4c3b-a132-e51d01571e64
+		summarizeBy: none
+		sourceColumn: IsValidRecord
+
+	column IsCompleted
+		dataType: boolean
+		isHidden
+		lineageTag: e0cfa4f4-fa98-4cc1-a537-5631d22b93be
+		summarizeBy: none
+		sourceColumn: IsCompleted
+
+	column IsArrivalEligible
+		dataType: boolean
+		isHidden
+		lineageTag: 9113a678-782d-4202-b19b-24578c575c85
+		summarizeBy: none
+		sourceColumn: IsArrivalEligible
+
+	column PositiveArrivalDelay
+		dataType: double
+		lineageTag: 70c882d0-c86a-479d-be80-86bb6d5311b7
+		summarizeBy: none
+		sourceColumn: PositiveArrivalDelay
+
+	column FlightStatus
+		dataType: string
+		lineageTag: 1a01f730-169e-4374-9990-655510c4805b
+		summarizeBy: none
+		sourceColumn: FlightStatus
+
+	column IsCauseEligible
+		dataType: boolean
+		isHidden
+		lineageTag: deea08ec-6ddb-4bab-8e4f-0a5b244ddd84
+		summarizeBy: none
+		sourceColumn: IsCauseEligible
+
+	column HasCompleteCauseData
+		dataType: boolean
+		isHidden
+		lineageTag: d41ce9ea-f232-4118-92b0-6a781635fbd4
+		summarizeBy: none
+		sourceColumn: HasCompleteCauseData
+
+	column Route
+		dataType: string
+		lineageTag: 19c7f54c-d61b-4a1c-aaf4-75dde5e1c093
+		summarizeBy: none
+		sourceColumn: Route
+
+	column DepartureTimeBand
+		dataType: string
+		lineageTag: ee63995d-c0d5-4563-baa4-ab66a713a054
+		summarizeBy: none
+		sourceColumn: DepartureTimeBand
 
 	partition FactFlights = m
 		mode: import
@@ -369,4 +444,3 @@ table FactFlights
 				    Fact = Table.RemoveColumns(TimeBand,{"OriginCityName","DestCityName","Year","Quarter","Month","DayOfWeek"})
 				in
 				    Fact
-				

@@ -1,22 +1,25 @@
 table DimOriginAirport
+	lineageTag: da33360f-7adc-41b1-854e-8b4b34c2fd97
 
 	column OriginAirportID
 		dataType: int64
-		sourceColumn: OriginAirportID
-		summarizeBy: none
 		isHidden
+		lineageTag: efea9e75-a9bc-4f51-b149-f3a38f081d64
+		summarizeBy: none
+		sourceColumn: OriginAirportID
 
 	column Origin
 		dataType: string
-		sourceColumn: Origin
+		lineageTag: 63ac60ba-8f46-4e9d-8538-ffa0bb9e49c3
 		summarizeBy: none
+		sourceColumn: Origin
 
 	column OriginCityName
 		dataType: string
-		sourceColumn: OriginCityName
+		lineageTag: 9b092df7-98cc-495d-92e1-81aaf66a398a
 		summarizeBy: none
+		sourceColumn: OriginCityName
 
 	partition DimOriginAirport = m
 		mode: import
-		source =
-				let S=Table.SelectColumns(RawFlights,{"OriginAirportID","Origin","OriginCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"OriginAirportID"})) then error "Ambiguous origin labels" else D in Checked
+		source = let S=Table.SelectColumns(RawFlights,{"OriginAirportID","Origin","OriginCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"OriginAirportID"})) then error "Ambiguous origin labels" else D in Checked

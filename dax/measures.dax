@@ -96,3 +96,6 @@ Top Route Delay % = IF([Route Disruption Rank]<=[Selected Top N] && NOT ISBLANK(
 
 // Report context
 Report Scope = "AeroInsight BI | BTS Reporting Carrier | 2025 | " & FORMAT([Total Flights],"#,0") & " reported flights"
+
+// Report context
+Punctuality Color = SWITCH(TRUE(), ISBLANK([On-Time Arrival %]), "#eef2f6", [On-Time Arrival %] < 0.75, "#fff0cc", [On-Time Arrival %] < 0.85, "#e5effa", "#d8f1eb")

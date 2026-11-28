@@ -1,0 +1,72 @@
+[
+  {
+    "FactFlights[Route]": "DCA -> HPN",
+    "[Eligible]": 1250,
+    "[Rate]": 0.3952,
+    "[Rank]": 1,
+    "[TopRate]": 0.3952
+  },
+  {
+    "FactFlights[Route]": "DFW -> MSN",
+    "[Eligible]": 1065,
+    "[Rate]": 0.37934272300469485,
+    "[Rank]": 2,
+    "[TopRate]": 0.37934272300469485
+  },
+  {
+    "FactFlights[Route]": "ASE -> DFW",
+    "[Eligible]": 1081,
+    "[Rate]": 0.3737280296022202,
+    "[Rank]": 3,
+    "[TopRate]": 0.3737280296022202
+  },
+  {
+    "FactFlights[Route]": "HPN -> DCA",
+    "[Eligible]": 1267,
+    "[Rate]": 0.3709550118389897,
+    "[Rank]": 4,
+    "[TopRate]": 0.3709550118389897
+  },
+  {
+    "FactFlights[Route]": "PHL -> SJU",
+    "[Eligible]": 1607,
+    "[Rate]": 0.3683883011823273,
+    "[Rank]": 5,
+    "[TopRate]": 0.3683883011823273
+  },
+  {
+    "FactFlights[Route]": "DCA -> SAV",
+    "[Eligible]": 1009,
+    "[Rate]": 0.3657086223984143,
+    "[Rank]": 6,
+    "[TopRate]": 0.3657086223984143
+  },
+  {
+    "FactFlights[Route]": "ORD -> FSD",
+    "[Eligible]": 1639,
+    "[Rate]": 0.3624161073825503,
+    "[Rank]": 7,
+    "[TopRate]": 0.3624161073825503
+  },
+  {
+    "FactFlights[Route]": "ALB -> DCA",
+    "[Eligible]": 1173,
+    "[Rate]": 0.36231884057971014,
+    "[Rank]": 8,
+    "[TopRate]": 0.36231884057971014
+  },
+  {
+    "FactFlights[Route]": "DFW -> SAN",
+    "[Eligible]": 3315,
+    "[Rate]": 0.36229260935143287,
+    "[Rank]": 9,
+    "[TopRate]": 0.36229260935143287
+  },
+  {
+    "FactFlights[Route]": "DFW -> FAT",
+    "[Eligible]": 1384,
+    "[Rate]": 0.36127167630057805,
+    "[Rank]": 10,
+    "[TopRate]": 0.36127167630057805
+  }
+]

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "monthly",
   "position": {
     "x": 24,
     "y": 350,
-    "width": 820,
-    "height": 320,
     "z": 11,
+    "height": 320,
+    "width": 820,
     "tabOrder": 12
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimDate.MonthYear",
-              "nativeQueryRef": "MonthYear"
+              "nativeQueryRef": "MonthYear",
+              "active": true
             }
           ]
         },

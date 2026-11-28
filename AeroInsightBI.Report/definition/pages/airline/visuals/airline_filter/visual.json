@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "airline_filter",
   "position": {
     "x": 374,
     "y": 116,
-    "width": 330,
-    "height": 90,
     "z": 17,
+    "height": 90,
+    "width": 330,
     "tabOrder": 18
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimAirline.Reporting_Airline",
-              "nativeQueryRef": "Reporting_Airline"
+              "nativeQueryRef": "Reporting_Airline",
+              "active": true
             }
           ]
         }

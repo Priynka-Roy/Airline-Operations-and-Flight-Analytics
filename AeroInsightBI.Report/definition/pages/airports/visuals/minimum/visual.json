@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "minimum",
   "position": {
     "x": 24,
     "y": 508,
-    "width": 240,
-    "height": 90,
     "z": 32,
+    "height": 90,
+    "width": 240,
     "tabOrder": 33
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Controls.MinimumFlights",
-              "nativeQueryRef": "MinimumFlights"
+              "nativeQueryRef": "MinimumFlights",
+              "active": true
             }
           ]
         }

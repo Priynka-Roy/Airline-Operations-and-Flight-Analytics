@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "cause_trend",
   "position": {
     "x": 24,
     "y": 380,
-    "width": 900,
-    "height": 320,
     "z": 47,
+    "height": 320,
+    "width": 900,
     "tabOrder": 48
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimDate.MonthYear",
-              "nativeQueryRef": "MonthYear"
+              "nativeQueryRef": "MonthYear",
+              "active": true
             }
           ]
         },

@@ -1,9 +1,49 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "9d1884aa03be97d71181",
-  "displayName": "Page 1",
+  "displayName": "Route detail",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
-  "visibility": "HiddenInViewMode"
+  "height": 900,
+  "width": 1440,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "route_context_filter",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactFlights"
+              }
+            },
+            "Property": "Route"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "route_detail_binding",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "route_context_parameter",
+        "boundFilter": "route_context_filter",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactFlights"
+              }
+            },
+            "Property": "Route"
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Drillthrough"
 }

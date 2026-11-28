@@ -1,0 +1,142 @@
+[
+  {
+    "DimAirline[Reporting_Airline]": "AA",
+    "[Flights]": 973653,
+    "[Cancelled]": 17679,
+    "[Diverted]": 3133,
+    "[Eligible]": 952841,
+    "[OnTime]": 707852,
+    "[Delayed]": 244989,
+    "[Rank]": 11
+  },
+  {
+    "DimAirline[Reporting_Airline]": "AS",
+    "[Flights]": 245588,
+    "[Cancelled]": 2974,
+    "[Diverted]": 687,
+    "[Eligible]": 241927,
+    "[OnTime]": 186040,
+    "[Delayed]": 55887,
+    "[Rank]": 9
+  },
+  {
+    "DimAirline[Reporting_Airline]": "B6",
+    "[Flights]": 231413,
+    "[Cancelled]": 3825,
+    "[Diverted]": 885,
+    "[Eligible]": 226703,
+    "[OnTime]": 167415,
+    "[Delayed]": 59288,
+    "[Rank]": 12
+  },
+  {
+    "DimAirline[Reporting_Airline]": "DL",
+    "[Flights]": 1026332,
+    "[Cancelled]": 11114,
+    "[Diverted]": 2791,
+    "[Eligible]": 1012427,
+    "[OnTime]": 812025,
+    "[Delayed]": 200402,
+    "[Rank]": 2
+  },
+  {
+    "DimAirline[Reporting_Airline]": "YX",
+    "[Flights]": 346036,
+    "[Cancelled]": 11298,
+    "[Diverted]": 694,
+    "[Eligible]": 334043,
+    "[OnTime]": 262186,
+    "[Delayed]": 71857,
+    "[Rank]": 8
+  },
+  {
+    "DimAirline[Reporting_Airline]": "OH",
+    "[Flights]": 248735,
+    "[Cancelled]": 11394,
+    "[Diverted]": 659,
+    "[Eligible]": 236682,
+    "[OnTime]": 171524,
+    "[Delayed]": 65158,
+    "[Rank]": 13
+  },
+  {
+    "DimAirline[Reporting_Airline]": "OO",
+    "[Flights]": 839821,
+    "[Cancelled]": 11843,
+    "[Diverted]": 2776,
+    "[Eligible]": 825202,
+    "[OnTime]": 654206,
+    "[Delayed]": 170996,
+    "[Rank]": 3
+  },
+  {
+    "DimAirline[Reporting_Airline]": "UA",
+    "[Flights]": 795271,
+    "[Cancelled]": 6527,
+    "[Diverted]": 2367,
+    "[Eligible]": 786377,
+    "[OnTime]": 617562,
+    "[Delayed]": 168815,
+    "[Rank]": 7
+  },
+  {
+    "DimAirline[Reporting_Airline]": "NK",
+    "[Flights]": 194515,
+    "[Cancelled]": 2927,
+    "[Diverted]": 397,
+    "[Eligible]": 191191,
+    "[OnTime]": 150260,
+    "[Delayed]": 40931,
+    "[Rank]": 6
+  },
+  {
+    "DimAirline[Reporting_Airline]": "WN",
+    "[Flights]": 1391885,
+    "[Cancelled]": 11799,
+    "[Diverted]": 3249,
+    "[Eligible]": 1376837,
+    "[OnTime]": 1082262,
+    "[Delayed]": 294575,
+    "[Rank]": 5
+  },
+  {
+    "DimAirline[Reporting_Airline]": "F9",
+    "[Flights]": 198065,
+    "[Cancelled]": 3508,
+    "[Diverted]": 365,
+    "[Eligible]": 194192,
+    "[OnTime]": 139990,
+    "[Delayed]": 54202,
+    "[Rank]": 14
+  },
+  {
+    "DimAirline[Reporting_Airline]": "G4",
+    "[Flights]": 130899,
+    "[Cancelled]": 615,
+    "[Diverted]": 392,
+    "[Eligible]": 129892,
+    "[OnTime]": 97464,
+    "[Delayed]": 32428,
+    "[Rank]": 10
+  },
+  {
+    "DimAirline[Reporting_Airline]": "HA",
+    "[Flights]": 80084,
+    "[Cancelled]": 660,
+    "[Diverted]": 89,
+    "[Eligible]": 79335,
+    "[OnTime]": 65625,
+    "[Delayed]": 13710,
+    "[Rank]": 1
+  },
+  {
+    "DimAirline[Reporting_Airline]": "MQ",
+    "[Flights]": 299322,
+    "[Cancelled]": 6713,
+    "[Diverted]": 774,
+    "[Eligible]": 291835,
+    "[OnTime]": 230435,
+    "[Delayed]": 61400,
+    "[Rank]": 4
+  }
+]

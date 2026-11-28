@@ -1,0 +1,261 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Reset airports",
+  "name": "reset_airports",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "airline_filter",
+      "dest_filter",
+      "minimum",
+      "month_filter",
+      "origin_filter",
+      "topn"
+    ],
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "airports",
+    "sections": {
+      "airports": {
+        "visualContainers": {
+          "airline_filter": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_airline_filter",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimAirline"
+                        }
+                      },
+                      "Property": "Reporting_Airline"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimAirline"
+                        }
+                      },
+                      "Property": "Reporting_Airline"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "dest_filter": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_dest_filter",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDestinationAirport"
+                        }
+                      },
+                      "Property": "Dest"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDestinationAirport"
+                        }
+                      },
+                      "Property": "Dest"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "minimum": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_minimum",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Controls"
+                        }
+                      },
+                      "Property": "MinimumFlights"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Controls"
+                        }
+                      },
+                      "Property": "MinimumFlights"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "month_filter": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_month_filter",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimDate"
+                        }
+                      },
+                      "Property": "MonthYear"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "origin_filter": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_origin_filter",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimOriginAirport"
+                        }
+                      },
+                      "Property": "Origin"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "DimOriginAirport"
+                        }
+                      },
+                      "Property": "Origin"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "topn": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "reset_airports_topn",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TopNChoice"
+                        }
+                      },
+                      "Property": "TopN"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {},
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "TopNChoice"
+                        }
+                      },
+                      "Property": "TopN"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

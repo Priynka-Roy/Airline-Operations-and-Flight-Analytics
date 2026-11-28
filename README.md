@@ -8,7 +8,7 @@ A native Microsoft Power BI project using the official US BTS **Reporting Carrie
 
 **7,001,619 reported flights**, **102,876 cancellations**, **19,258 diversions**. Arrival-eligible population: **6,879,484**; source-verified on-time rate **77.69%**. One completed flight has missing arrival delay and is excluded from punctuality, not silently counted as on time.
 
-No source validation failures, duplicate-looking reporting keys, arrival-indicator mismatches or negative reported delay causes were found. See [business findings](docs/BUSINESS_FINDINGS.md) and [source reconciliation](data/reference/source_reconciliation.csv). Source totals are not proof of successful native model refresh; see [validation](docs/VALIDATION.md) for the executed status.
+No source validation failures, duplicate-looking reporting keys, arrival-indicator mismatches or negative reported delay causes were found. See [business findings](docs/BUSINESS_FINDINGS.md) and [source reconciliation](data/reference/source_reconciliation.csv). The populated native model passed 240 production reconciliation, integrity and rank checks; see [validation](docs/VALIDATION.md).
 
 ## Open and reproduce
 
@@ -16,22 +16,26 @@ Requirements: Windows, Microsoft Power BI Desktop (developed with 2.160.1151.0),
 
 1. Clone this repository. Run `./scripts/download_data.ps1` in PowerShell. It retrieves all twelve official archives, extracts CSVs and records schemas, hashes, bytes and retrieval times. Keep several GB of free disk space.
 2. Run `./scripts/verify_data.ps1` and `./tests/test_reference.ps1`. QA streams raw CSVs independently; it does not replace the Power Query ETL.
-3. Set `pDataFolder` in Power BI to the absolute `data/raw` folder, or run `node scripts/build_project.mjs --local` before opening. The committed default `C:/Data/AeroInsightBI/2025` is deliberately machine-neutral.
+3. Set `pDataFolder` in Power BI to the absolute `data/raw` folder, or run `./scripts/set_data_folder.ps1 -Local` before opening. The committed default `C:/Data/AeroInsightBI/2025` is deliberately machine-neutral.
 4. Open `AeroInsightBI.pbip`, apply external changes if prompted, then Refresh. Validate row counts against `data/reference/`. No API keys or private dataset are required.
-5. If rebuilding visuals, run `node scripts/build_report.mjs`; validate in Desktop after every external edit. These scripts extend a genuine Desktop-created PBIP; they do not manufacture a PBIX binary.
+5. If rebuilding visuals, run `node scripts/build_report.mjs` followed by `node scripts/enhance_report.mjs`; validate in Desktop after every external edit. These scripts extend a genuine Desktop-created PBIP; they do not manufacture a PBIX binary.
 6. Read [dashboard guide](docs/DASHBOARD_GUIDE.md), [KPI definitions](docs/KPI_DEFINITIONS.md), and [deployment](docs/DEPLOYMENT.md).
 
-Before committing a locally bound model, run `node scripts/build_project.mjs` to restore the neutral source parameter. Raw data, caches, credentials and PBIX binaries are ignored. The report's import cache is not in Git; every fresh checkout requires a refresh.
+Before committing a locally bound model, run `./scripts/set_data_folder.ps1` to restore the neutral source parameter. Raw data, caches, credentials and PBIX binaries are ignored. The report's import cache is not in Git; every fresh checkout requires a refresh.
 
 ## Model and calculations
 
 `DimDate → FactFlights ← DimAirline`, with separate `DimOriginAirport` and `DimDestinationAirport` roles; single-direction, many-to-one relationships. Disconnected minimum-volume and Top-N parameters control contextual rankings. [Schema diagram](docs/DATA_MODEL.md).
 
-33 explicit measures cover flight status, eligible punctuality, signed versus positive delay, five reported attribution categories, missingness, month-over-month comparison and volume-aware ranks. [DAX source](dax/measures.dax). Exactly 15 minutes late is delayed. Cancellation/diversion rates use all flights; arrival rates use eligible flights. Missing values remain missing.
+34 explicit measures cover flight status, eligible punctuality, signed versus positive delay, five reported attribution categories, missingness, month-over-month comparison and volume-aware ranks. [DAX source](dax/measures.dax). Exactly 15 minutes late is delayed. Cancellation/diversion rates use all flights; arrival rates use eligible flights. Missing values remain missing.
 
 ## Report pages
 
-Executive overview; Airline performance; Airport & route intelligence; Delay & disruption; Operational trends. Native cards, charts, tables and slicers support investigation. Authentic screenshots and refresh/interaction verification are delivered only when observed; [status](docs/STATUS.md) lists remaining gates. No fabricated dashboard images or public demo URL.
+Executive overview; Airline performance; Airport & route intelligence; Delay & disruption; Operational trends. Native cards, charts, tables and slicers support investigation. Two hidden helpers provide route drill-through and a punctuality tooltip. Month filtering, ranked-route filtering, route drill-through and the airport reset bookmark were exercised in Desktop. See [status](docs/STATUS.md) for verification limits.
+
+![Populated Executive overview](screenshots/01-executive-overview.png)
+
+[All five report screenshots and route detail](screenshots/) were captured from the populated native Desktop report.
 
 ## Project files
 
@@ -47,4 +51,4 @@ Reporting-carrier coverage differs from marketing-carrier summaries and global f
 
 [Official BTS archives](https://transtats.bts.gov/PREZIP/) · [2025 reporting directive](https://www.bts.gov/explore-topics-and-geography/modes/aviation/number-39-technical-directive-reporting-time) · [Microsoft PBIP documentation](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview). Original code: MIT; upstream government data retain their source terms.
 
-Created GitHub repository: https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics . **Source push awaits explicit approval following an automatic-review rejection.** The native report is a **release candidate awaiting full-data refresh certification**. Power BI public URL: **not published**. The existing portfolio and previous projects are outside this project's scope.
+Public source repository: [Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics](https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics). Initial source push succeeded after explicit approval. Power BI public URL: **not published**; Service publication needs separate approval and eligibility checks. The existing portfolio and previous projects are untouched.

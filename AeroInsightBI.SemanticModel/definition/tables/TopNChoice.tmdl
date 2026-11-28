@@ -1,11 +1,12 @@
 table TopNChoice
+	lineageTag: 42e24ecc-d398-4dfc-b6f5-b467ae4a1317
 
 	column TopN
 		dataType: int64
-		sourceColumn: TopN
+		lineageTag: 6f3c7b81-ba82-4dfb-bf15-84f42b754f11
 		summarizeBy: none
+		sourceColumn: TopN
 
 	partition TopNChoice = m
 		mode: import
-		source =
-				#table(type table [TopN=Int64.Type],{{5},{10},{15},{20}})
+		source = #table(type table [TopN=Int64.Type],{{5},{10},{15},{20}})

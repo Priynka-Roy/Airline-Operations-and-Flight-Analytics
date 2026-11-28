@@ -1,16 +1,18 @@
 table DimAirline
+	lineageTag: a870f642-ac7b-4dbf-94f1-4928941a0189
 
 	column DOT_ID_Reporting_Airline
 		dataType: int64
-		sourceColumn: DOT_ID_Reporting_Airline
+		lineageTag: 476b93bb-a1a8-493c-9dad-b3c934e83ea3
 		summarizeBy: none
+		sourceColumn: DOT_ID_Reporting_Airline
 
 	column Reporting_Airline
 		dataType: string
-		sourceColumn: Reporting_Airline
+		lineageTag: a0294daa-8a3f-4473-9767-075cbd8a0ccb
 		summarizeBy: none
+		sourceColumn: Reporting_Airline
 
 	partition DimAirline = m
 		mode: import
-		source =
-				let S=Table.SelectColumns(RawFlights,{"DOT_ID_Reporting_Airline","Reporting_Airline"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DOT_ID_Reporting_Airline"})) then error "Ambiguous airline labels" else D in Checked
+		source = let S=Table.SelectColumns(RawFlights,{"DOT_ID_Reporting_Airline","Reporting_Airline"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DOT_ID_Reporting_Airline"})) then error "Ambiguous airline labels" else D in Checked

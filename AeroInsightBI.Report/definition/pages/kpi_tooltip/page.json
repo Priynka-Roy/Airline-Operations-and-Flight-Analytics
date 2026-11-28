@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "kpi_tooltip",
+  "displayName": "Punctuality definitions",
+  "displayOption": "FitToPage",
+  "height": 360,
+  "width": 640,
+  "pageBinding": {
+    "name": "punctuality_tooltip_binding",
+    "type": "Tooltip",
+    "parameters": []
+  },
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}
