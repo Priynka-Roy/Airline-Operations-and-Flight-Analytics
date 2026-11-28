@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "questions",
+  "position": {
+    "x": 24,
+    "y": 786,
+    "width": 1392,
+    "height": 64,
+    "z": 61,
+    "tabOrder": 62
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "OPERATIONAL QUESTIONS WORTH INVESTIGATING  |  Do high-delay routes remain elevated across months? Are selected airport patterns shared by several carriers? What changes when small volumes are excluded? Patterns generate hypotheses; they do not prove causes.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#142d4e"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+let S=Table.SelectColumns(RawFlights,{"OriginAirportID","Origin","OriginCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"OriginAirportID"})) then error "Ambiguous origin labels" else D in Checked

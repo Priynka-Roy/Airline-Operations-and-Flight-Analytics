@@ -1,0 +1,10 @@
+{
+  "[Total]": 8,
+  "[Eligible]": 5,
+  "[OnTime]": 3,
+  "[Delayed15]": 2,
+  "[OnTimeRate]": 0.6,
+  "[MeanSignedDelay]": 12.8,
+  "[PositiveMinutes]": 74,
+  "[ZeroDenominator]": null
+}

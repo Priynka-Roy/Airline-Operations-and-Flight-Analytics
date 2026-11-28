@@ -1,0 +1,200 @@
+[
+  {
+    "name": "Total Flights",
+    "dax": "COALESCE(COUNTROWS(FactFlights),0)",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Completed Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCompleted] = TRUE()))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Cancelled Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Cancelled] = 1))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Diverted Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Diverted] = 1))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Arrival-Eligible Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "On-Time Arrivals",
+    "dax": "CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] < 15))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Arrival Delays 15+ Minutes",
+    "dax": "CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] >= 15))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "On-Time Arrival %",
+    "dax": "DIVIDE([On-Time Arrivals],[Arrival-Eligible Flights])",
+    "format": "0.0%",
+    "folder": "Operations"
+  },
+  {
+    "name": "Arrival Delay 15+ %",
+    "dax": "DIVIDE([Arrival Delays 15+ Minutes],[Arrival-Eligible Flights])",
+    "format": "0.0%",
+    "folder": "Operations"
+  },
+  {
+    "name": "Cancellation %",
+    "dax": "DIVIDE([Cancelled Flights],[Total Flights])",
+    "format": "0.0%",
+    "folder": "Operations"
+  },
+  {
+    "name": "Diversion %",
+    "dax": "DIVIDE([Diverted Flights],[Total Flights])",
+    "format": "0.0%",
+    "folder": "Operations"
+  },
+  {
+    "name": "Average Arrival Delay",
+    "dax": "CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))",
+    "format": "0.0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Average Positive Arrival Delay",
+    "dax": "CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()), KEEPFILTERS(FactFlights[ArrDelay] > 0))",
+    "format": "0.0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Total Arrival Delay Minutes",
+    "dax": "SUM(FactFlights[PositiveArrivalDelay])",
+    "format": "#,0.0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Missing Arrival Delay Flights",
+    "dax": "CALCULATE([Completed Flights], KEEPFILTERS(ISBLANK(FactFlights[ArrDelay])))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Invalid Records",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsValidRecord] = FALSE()))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Delay-Cause Eligible Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Complete Delay-Cause Flights",
+    "dax": "CALCULATE([Total Flights], KEEPFILTERS(FactFlights[HasCompleteCauseData] = TRUE()))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Delay-Cause Completeness %",
+    "dax": "DIVIDE([Complete Delay-Cause Flights],[Delay-Cause Eligible Flights])",
+    "format": "0.0%",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total Carrier Delay Minutes",
+    "dax": "CALCULATE(SUM(FactFlights[CarrierDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total Weather Delay Minutes",
+    "dax": "CALCULATE(SUM(FactFlights[WeatherDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total NAS Delay Minutes",
+    "dax": "CALCULATE(SUM(FactFlights[NASDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total Security Delay Minutes",
+    "dax": "CALCULATE(SUM(FactFlights[SecurityDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total Late Aircraft Delay Minutes",
+    "dax": "CALCULATE(SUM(FactFlights[LateAircraftDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Total Reported Delay-Cause Minutes",
+    "dax": "[Total Carrier Delay Minutes]+[Total Weather Delay Minutes]+[Total NAS Delay Minutes]+[Total Security Delay Minutes]+[Total Late Aircraft Delay Minutes]",
+    "format": "#,0.0",
+    "folder": "Reported attribution"
+  },
+  {
+    "name": "Previous Month On-Time %",
+    "dax": "CALCULATE([On-Time Arrival %], DATEADD(DimDate[Date], -1, MONTH))",
+    "format": "0.0%",
+    "folder": "Time intelligence"
+  },
+  {
+    "name": "On-Time MoM pp",
+    "dax": "VAR Previous = [Previous Month On-Time %] RETURN IF(NOT ISBLANK(Previous) && NOT ISBLANK([On-Time Arrival %]),100*([On-Time Arrival %]-Previous))",
+    "format": "0.0 \"pp\"",
+    "folder": "Time intelligence"
+  },
+  {
+    "name": "Minimum Flight Threshold",
+    "dax": "SELECTEDVALUE(Controls[MinimumFlights],100)",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Selected Top N",
+    "dax": "SELECTEDVALUE(TopNChoice[TopN],10)",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Carrier Rank",
+    "dax": "VAR CurrentRate=[On-Time Arrival %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate), RANKX(FILTER(ALLSELECTED(DimAirline[Reporting_Airline]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[On-Time Arrival %],CurrentRate,DESC,DENSE))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Route Disruption Rank",
+    "dax": "VAR CurrentRate=[Arrival Delay 15+ %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate),RANKX(FILTER(ALLSELECTED(FactFlights[Route]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[Arrival Delay 15+ %],CurrentRate,DESC,DENSE))",
+    "format": "#,0",
+    "folder": "Operations"
+  },
+  {
+    "name": "Top Route Delay %",
+    "dax": "IF([Route Disruption Rank]<=[Selected Top N] && NOT ISBLANK([Route Disruption Rank]),[Arrival Delay 15+ %])",
+    "format": "0.0%",
+    "folder": "Operations"
+  },
+  {
+    "name": "Report Scope",
+    "dax": "\"AeroInsight BI | BTS Reporting Carrier | 2025 | \" & FORMAT([Total Flights],\"#,0\") & \" reported flights\"",
+    "format": "",
+    "folder": "Report context"
+  }
+]

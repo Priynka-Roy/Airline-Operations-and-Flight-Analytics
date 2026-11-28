@@ -1,0 +1,22 @@
+table DimDestinationAirport
+
+	column DestAirportID
+		dataType: int64
+		sourceColumn: DestAirportID
+		summarizeBy: none
+		isHidden
+
+	column Dest
+		dataType: string
+		sourceColumn: Dest
+		summarizeBy: none
+
+	column DestCityName
+		dataType: string
+		sourceColumn: DestCityName
+		summarizeBy: none
+
+	partition DimDestinationAirport = m
+		mode: import
+		source =
+				let S=Table.SelectColumns(RawFlights,{"DestAirportID","Dest","DestCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DestAirportID"})) then error "Ambiguous destination labels" else D in Checked

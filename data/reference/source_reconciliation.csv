@@ -1,0 +1,13 @@
+SourceFile,RawRows,ParsedRows,ValidationFailures,DuplicateLookingRows,Cancelled,Diverted,Completed,ArrivalEligible,MissingArrivalCompleted
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_1.csv",539747,539747,0,0,16312,1166,522269,522269,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_10.csv",605844,605844,0,0,3204,1070,601570,601570,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_11.csv",570550,570550,0,0,14195,1059,555296,555296,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_12.csv",582304,582304,0,0,9001,1379,571924,571924,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_2.csv",504884,504884,0,0,7405,1003,496476,496476,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_3.csv",600872,600872,0,0,6923,1648,592301,592301,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_4.csv",583950,583950,0,0,4914,1306,577730,577730,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_5.csv",605648,605648,0,0,6344,1730,597574,597574,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_6.csv",611575,611575,0,0,9736,2367,599472,599472,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_7.csv",631428,631428,0,0,15473,3144,612811,612811,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_8.csv",602378,602378,0,0,6483,2162,593733,593733,0
+"On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2025_9.csv",562439,562439,0,0,2886,1224,558329,558328,1

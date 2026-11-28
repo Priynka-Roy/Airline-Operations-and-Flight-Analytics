@@ -1,0 +1,11 @@
+table Controls
+
+	column MinimumFlights
+		dataType: int64
+		sourceColumn: MinimumFlights
+		summarizeBy: none
+
+	partition Controls = m
+		mode: import
+		source =
+				#table(type table [MinimumFlights=Int64.Type],{{100},{500},{1000},{5000}})

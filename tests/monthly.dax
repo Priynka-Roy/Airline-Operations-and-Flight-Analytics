@@ -1,0 +1,5 @@
+EVALUATE SUMMARIZECOLUMNS(DimDate[MonthYear],
+ "Flights",[Total Flights],"Cancelled",[Cancelled Flights],"Diverted",[Diverted Flights],
+ "Eligible",[Arrival-Eligible Flights],"OnTime",[On-Time Arrivals],"Delayed",[Arrival Delays 15+ Minutes],
+ "OnTimeRate",[On-Time Arrival %],"PreviousMonth",[Previous Month On-Time %],"MoMpp",[On-Time MoM pp])
+ORDER BY DimDate[MonthYear]

@@ -1,0 +1,1 @@
+let S=Table.SelectColumns(RawFlights,{"DOT_ID_Reporting_Airline","Reporting_Airline"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DOT_ID_Reporting_Airline"})) then error "Ambiguous airline labels" else D in Checked

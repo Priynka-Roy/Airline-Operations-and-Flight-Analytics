@@ -1,0 +1,10 @@
+EVALUATE ROW(
+ "Flights",[Total Flights],"Completed",[Completed Flights],"Cancelled",[Cancelled Flights],
+ "Diverted",[Diverted Flights],"Eligible",[Arrival-Eligible Flights],"OnTime",[On-Time Arrivals],
+ "Delayed",[Arrival Delays 15+ Minutes],"MissingArrival",[Missing Arrival Delay Flights],
+ "OnTimeRate",[On-Time Arrival %],"CancellationRate",[Cancellation %],"DiversionRate",[Diversion %],
+ "MeanSignedDelay",[Average Arrival Delay],"MeanPositiveDelay",[Average Positive Arrival Delay],
+ "PositiveMinutes",[Total Arrival Delay Minutes],"CarrierMinutes",[Total Carrier Delay Minutes],
+ "WeatherMinutes",[Total Weather Delay Minutes],"NASMinutes",[Total NAS Delay Minutes],
+ "SecurityMinutes",[Total Security Delay Minutes],"LateAircraftMinutes",[Total Late Aircraft Delay Minutes],
+ "CauseEligible",[Delay-Cause Eligible Flights],"CauseComplete",[Complete Delay-Cause Flights],"InvalidRecords",[Invalid Records])

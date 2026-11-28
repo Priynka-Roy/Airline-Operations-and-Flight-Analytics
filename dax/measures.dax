@@ -1,0 +1,98 @@
+// Operations
+Total Flights = COALESCE(COUNTROWS(FactFlights),0)
+
+// Operations
+Completed Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCompleted] = TRUE()))
+
+// Operations
+Cancelled Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Cancelled] = 1))
+
+// Operations
+Diverted Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[Diverted] = 1))
+
+// Operations
+Arrival-Eligible Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))
+
+// Operations
+On-Time Arrivals = CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] < 15))
+
+// Operations
+Arrival Delays 15+ Minutes = CALCULATE([Arrival-Eligible Flights], KEEPFILTERS(FactFlights[ArrDelay] >= 15))
+
+// Operations
+On-Time Arrival % = DIVIDE([On-Time Arrivals],[Arrival-Eligible Flights])
+
+// Operations
+Arrival Delay 15+ % = DIVIDE([Arrival Delays 15+ Minutes],[Arrival-Eligible Flights])
+
+// Operations
+Cancellation % = DIVIDE([Cancelled Flights],[Total Flights])
+
+// Operations
+Diversion % = DIVIDE([Diverted Flights],[Total Flights])
+
+// Operations
+Average Arrival Delay = CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()))
+
+// Operations
+Average Positive Arrival Delay = CALCULATE(AVERAGE(FactFlights[ArrDelay]), KEEPFILTERS(FactFlights[IsArrivalEligible] = TRUE()), KEEPFILTERS(FactFlights[ArrDelay] > 0))
+
+// Operations
+Total Arrival Delay Minutes = SUM(FactFlights[PositiveArrivalDelay])
+
+// Operations
+Missing Arrival Delay Flights = CALCULATE([Completed Flights], KEEPFILTERS(ISBLANK(FactFlights[ArrDelay])))
+
+// Operations
+Invalid Records = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsValidRecord] = FALSE()))
+
+// Operations
+Delay-Cause Eligible Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Operations
+Complete Delay-Cause Flights = CALCULATE([Total Flights], KEEPFILTERS(FactFlights[HasCompleteCauseData] = TRUE()))
+
+// Reported attribution
+Delay-Cause Completeness % = DIVIDE([Complete Delay-Cause Flights],[Delay-Cause Eligible Flights])
+
+// Reported attribution
+Total Carrier Delay Minutes = CALCULATE(SUM(FactFlights[CarrierDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Reported attribution
+Total Weather Delay Minutes = CALCULATE(SUM(FactFlights[WeatherDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Reported attribution
+Total NAS Delay Minutes = CALCULATE(SUM(FactFlights[NASDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Reported attribution
+Total Security Delay Minutes = CALCULATE(SUM(FactFlights[SecurityDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Reported attribution
+Total Late Aircraft Delay Minutes = CALCULATE(SUM(FactFlights[LateAircraftDelay]), KEEPFILTERS(FactFlights[IsCauseEligible] = TRUE()))
+
+// Reported attribution
+Total Reported Delay-Cause Minutes = [Total Carrier Delay Minutes]+[Total Weather Delay Minutes]+[Total NAS Delay Minutes]+[Total Security Delay Minutes]+[Total Late Aircraft Delay Minutes]
+
+// Time intelligence
+Previous Month On-Time % = CALCULATE([On-Time Arrival %], DATEADD(DimDate[Date], -1, MONTH))
+
+// Time intelligence
+On-Time MoM pp = VAR Previous = [Previous Month On-Time %] RETURN IF(NOT ISBLANK(Previous) && NOT ISBLANK([On-Time Arrival %]),100*([On-Time Arrival %]-Previous))
+
+// Operations
+Minimum Flight Threshold = SELECTEDVALUE(Controls[MinimumFlights],100)
+
+// Operations
+Selected Top N = SELECTEDVALUE(TopNChoice[TopN],10)
+
+// Operations
+Carrier Rank = VAR CurrentRate=[On-Time Arrival %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate), RANKX(FILTER(ALLSELECTED(DimAirline[Reporting_Airline]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[On-Time Arrival %],CurrentRate,DESC,DENSE))
+
+// Operations
+Route Disruption Rank = VAR CurrentRate=[Arrival Delay 15+ %] RETURN IF([Arrival-Eligible Flights]>=[Minimum Flight Threshold] && NOT ISBLANK(CurrentRate),RANKX(FILTER(ALLSELECTED(FactFlights[Route]),CALCULATE([Arrival-Eligible Flights])>=[Minimum Flight Threshold]),[Arrival Delay 15+ %],CurrentRate,DESC,DENSE))
+
+// Operations
+Top Route Delay % = IF([Route Disruption Rank]<=[Selected Top N] && NOT ISBLANK([Route Disruption Rank]),[Arrival Delay 15+ %])
+
+// Report context
+Report Scope = "AeroInsight BI | BTS Reporting Carrier | 2025 | " & FORMAT([Total Flights],"#,0") & " reported flights"

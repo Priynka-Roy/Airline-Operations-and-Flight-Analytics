@@ -1,0 +1,13 @@
+data/raw/
+data/reference/real_sample.csv
+**/.pbi/
+*.pbix
+*.pbit
+*.abf
+*.log
+*.partial
+local/
+screenshots/github-publication.jpg
+node_modules/
+schemas/
+design-pack/

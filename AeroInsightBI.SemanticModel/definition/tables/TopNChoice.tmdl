@@ -1,0 +1,11 @@
+table TopNChoice
+
+	column TopN
+		dataType: int64
+		sourceColumn: TopN
+		summarizeBy: none
+
+	partition TopNChoice = m
+		mode: import
+		source =
+				#table(type table [TopN=Int64.Type],{{5},{10},{15},{20}})

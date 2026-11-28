@@ -1,0 +1,2 @@
+Flights,Completed,Cancelled,Diverted,Eligible,OnTime,Delayed,MissingArrival,SignedMinutes,PositiveMinutes,PositiveFlights,CarrierMinutes,WeatherMinutes,NASMinutes,SecurityMinutes,LateAircraftMinutes,CauseEligible,CauseComplete
+"7001619","6879485","102876","19258","6879484","5344846","1534638","1","58506597","118781929","2584848","36326377","7108714","24483761","152802","43862971","1534638","1534638"

@@ -1,0 +1,13 @@
+// Standalone synthetic fixture. Never append these rows to BTS data.
+EVALUATE
+VAR Flights = DATATABLE("Cancelled",INTEGER,"Diverted",INTEGER,"ArrDelay",INTEGER,
+ {{0,0,-10},{0,0,0},{0,0,14},{0,0,15},{0,0,45},{0,0,BLANK()},{1,0,BLANK()},{0,1,BLANK()}})
+VAR Eligible = FILTER(Flights,[Cancelled]=0 && [Diverted]=0 && NOT ISBLANK([ArrDelay]))
+RETURN ROW("Total",COUNTROWS(Flights),"Eligible",COUNTROWS(Eligible),
+ "OnTime",COUNTROWS(FILTER(Eligible,[ArrDelay]<15)),
+ "Delayed15",COUNTROWS(FILTER(Eligible,[ArrDelay]>=15)),
+ "OnTimeRate",DIVIDE(COUNTROWS(FILTER(Eligible,[ArrDelay]<15)),COUNTROWS(Eligible)),
+ "MeanSignedDelay",AVERAGEX(Eligible,[ArrDelay]),
+ "PositiveMinutes",SUMX(Eligible,MAX(0,[ArrDelay])),
+ "ZeroDenominator",DIVIDE(1,0))
+// Expected: 8, 5, 3, 2, 0.6, 12.8, 74, BLANK.

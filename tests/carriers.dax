@@ -1,0 +1,3 @@
+EVALUATE SUMMARIZECOLUMNS(DimAirline[Reporting_Airline],
+ "Flights",[Total Flights],"Cancelled",[Cancelled Flights],"Diverted",[Diverted Flights],
+ "Eligible",[Arrival-Eligible Flights],"OnTime",[On-Time Arrivals],"Delayed",[Arrival Delays 15+ Minutes],"Rank",[Carrier Rank])

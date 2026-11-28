@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "interpretation",
+  "position": {
+    "x": 24,
+    "y": 694,
+    "width": 1392,
+    "height": 128,
+    "z": 13,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "WHAT THE NUMBERS MEAN  |  Punctuality excludes cancelled/diverted flights and missing arrival delay. Exactly 15 minutes late counts as delayed. These rates describe historical operations and do not establish causes or savings.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "15pt",
+                      "color": "#142d4e"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+table DimAirline
+
+	column DOT_ID_Reporting_Airline
+		dataType: int64
+		sourceColumn: DOT_ID_Reporting_Airline
+		summarizeBy: none
+
+	column Reporting_Airline
+		dataType: string
+		sourceColumn: Reporting_Airline
+		summarizeBy: none
+
+	partition DimAirline = m
+		mode: import
+		source =
+				let S=Table.SelectColumns(RawFlights,{"DOT_ID_Reporting_Airline","Reporting_Airline"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"DOT_ID_Reporting_Airline"})) then error "Ambiguous airline labels" else D in Checked

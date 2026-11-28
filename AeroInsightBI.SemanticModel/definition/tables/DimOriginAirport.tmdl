@@ -1,0 +1,22 @@
+table DimOriginAirport
+
+	column OriginAirportID
+		dataType: int64
+		sourceColumn: OriginAirportID
+		summarizeBy: none
+		isHidden
+
+	column Origin
+		dataType: string
+		sourceColumn: Origin
+		summarizeBy: none
+
+	column OriginCityName
+		dataType: string
+		sourceColumn: OriginCityName
+		summarizeBy: none
+
+	partition DimOriginAirport = m
+		mode: import
+		source =
+				let S=Table.SelectColumns(RawFlights,{"OriginAirportID","Origin","OriginCityName"}), D=Table.Distinct(S), Checked=if Table.RowCount(D)<>Table.RowCount(Table.Distinct(D,{"OriginAirportID"})) then error "Ambiguous origin labels" else D in Checked
