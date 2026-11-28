@@ -15,9 +15,10 @@ try {
    $reader=$cmd.ExecuteReader()
    try{while($reader.Read()){$count++}}finally{$reader.Close()}
    $watch.Stop();$cmd.Dispose()
-   $results += [pscustomobject]@{Query=$query;Iteration=$iteration;Rows=$count;Milliseconds=[math]::Round($watch.Elapsed.TotalMilliseconds,2);CachePolicy='Existing session; no cache clear';Date='2026-11-29'}
+   $results += [pscustomobject]@{Query=$query;Iteration=$iteration;Rows=$count;Milliseconds=[math]::Round($watch.Elapsed.TotalMilliseconds,2);CachePolicy='Existing session; no cache clear';Date=(Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')}
   }
  }
 } finally {$connection.Close();$connection.Dispose()}
-$results | Export-Csv (Join-Path $root 'data/reference/query_timings.csv') -NoTypeInformation
+$csv=($results | ConvertTo-Csv -NoTypeInformation) -join "`n"
+[IO.File]::WriteAllText((Join-Path $root 'data/reference/query_timings.csv'),$csv+"`n",[Text.UTF8Encoding]::new($false))
 $results | Format-Table Query,Iteration,Rows,Milliseconds
