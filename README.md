@@ -4,6 +4,8 @@
 
 A native Microsoft Power BI project using the official US BTS **Reporting Carrier** dataset for calendar year 2025. Power Query performs folder-based ETL; a star schema supports explicit DAX KPIs and five investigative report pages. This is historical descriptive BI.
 
+[Delivery report](docs/DELIVERY_REPORT.md) · [Validation](docs/VALIDATION.md) · [Performance observations](docs/PERFORMANCE.md) · [Current status and limitations](docs/STATUS.md).
+
 ## Computed source totals
 
 **7,001,619 reported flights**, **102,876 cancellations**, **19,258 diversions**. Arrival-eligible population: **6,879,484**; source-verified on-time rate **77.69%**. One completed flight has missing arrival delay and is excluded from punctuality, not silently counted as on time.

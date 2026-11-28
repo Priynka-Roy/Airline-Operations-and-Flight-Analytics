@@ -16,8 +16,8 @@ Verified 2026-11-29. AeroInsight BI is an independent native Power BI project. P
 ## Limits and remaining deployment work
 
 - Tooltip bindings, conditional-format definitions and all five reset buttons/bookmarks are present. Only the airport reset bookmark has a direct interaction test; tooltip hover and conditional cell colors have not received visual sign-off.
-- Import cache was approximately 120 MB. No controlled full-refresh or visual-latency benchmark was recorded. Desktop observations are not performance certification.
+- Import cache was approximately 120 MB. Nine read-only local DAX timings ranged from 60.97 to 270.25 ms in an existing session; see PERFORMANCE.md. No controlled full-refresh or visual-rendering benchmark was recorded.
 - Genuine populated AeroInsightBI.pbix was exported through Desktop Save As (120,185,111 bytes at initial export). It remains local and ignored by Git. Carrier-bar cross-filtering was also observed and annual context restored before saving.
-- Power BI Service licensing, workspace permissions and tenant Publish-to-web eligibility remain unverified. No Service report or public embed was published. This requires separate user approval.
+- Power BI Service eligibility was attempted read-only: the existing Service tab was found, but browser control timed out twice. License, workspace permissions and tenant Publish-to-web eligibility remain unverified. No Service report or public embed was published; publication requires separate user approval.
 
 The former blank-model and black-screen blockers were resolved. See VALIDATION.md for evidence and RESUME_DESKTOP.md for reopening instructions.
