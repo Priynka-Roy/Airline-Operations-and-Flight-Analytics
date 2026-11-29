@@ -52,5 +52,3 @@ Executive overview; Airline performance; Airport & route intelligence; Delay & d
 Reporting-carrier coverage differs from marketing-carrier summaries and global flight totals. Routes and operating contexts differ; observed differences do not prove causes. Reported attribution is not independent causal validation. No 2024 baseline, savings or implemented operational improvements are asserted.
 
 [Official BTS archives](https://transtats.bts.gov/PREZIP/) · [2025 reporting directive](https://www.bts.gov/explore-topics-and-geography/modes/aviation/number-39-technical-directive-reporting-time) · [Microsoft PBIP documentation](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview). Original code: MIT; upstream government data retain their source terms.
-
-Public source repository: [Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics](https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics). Initial source push succeeded after explicit approval. Power BI public URL: **not published**; Service publication needs separate approval and eligibility checks. The existing portfolio and previous projects are untouched.
