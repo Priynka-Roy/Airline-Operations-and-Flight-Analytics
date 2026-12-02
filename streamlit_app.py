@@ -145,7 +145,7 @@ else:
     st.write("This app reads the committed, independently audited aggregates in data/reference. It needs no raw multi-gigabyte download, credentials or Power BI installation. It does not expose arbitrary combinations of month, airline and airport filters because those joint aggregates are not available.")
     st.markdown("**Definitions**\n\n- On time: completed, observed arrival delay below 15 minutes.\n- Cancelled and diverted rates: all reported flights in the selected aggregate.\n- Signed delay: early arrivals retain negative minutes.\n- Zero denominators produce missing rates, never zero.\n- Exactly 15 minutes late is delayed.")
     st.dataframe(pd.read_csv(ROOT / "data/reference/source_reconciliation.csv"), hide_index=True, width="stretch")
-    st.link_button("Source, methods and native Power BI report", "https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics")
+    st.link_button("Source, methods and native Power BI report", "https://github.com/Priynka-Roy/Airline-Operations-and-Flight-Analytics")
     st.link_button("Official BTS data archives", "https://transtats.bts.gov/PREZIP/")
     st.caption("Reporting Carrier coverage is not Marketing Carrier coverage or worldwide flight traffic. No causal, savings or intervention-effect claims are made.")
 

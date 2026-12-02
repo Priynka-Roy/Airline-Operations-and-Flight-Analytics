@@ -4,7 +4,7 @@ This repository includes a self-contained Python Streamlit companion app.
 
 ## Streamlit Community Cloud settings
 
-- Repository: `Priynka-Roy/Airline-Operations-and-Flight-Delay-Analytics`
+- Repository: `Priynka-Roy/Airline-Operations-and-Flight-Analytics`
 - Branch: `main`
 - Main file path: `streamlit_app.py`
 - Advanced settings: Python **3.12**
