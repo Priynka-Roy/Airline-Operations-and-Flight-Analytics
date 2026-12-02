@@ -1,5 +1,7 @@
 # AeroInsight BI
 
+[Open the live Streamlit app](https://aeroinsight-priynka-roy.streamlit.app/)
+
 **Airline Operational Performance & Flight Delay Intelligence** — Project 6.
 
 A native Microsoft Power BI project using the official US BTS **Reporting Carrier** dataset for calendar year 2025. Power Query performs folder-based ETL; a star schema supports explicit DAX KPIs and five investigative report pages. This is historical descriptive BI.
