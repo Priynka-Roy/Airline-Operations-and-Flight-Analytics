@@ -11,3 +11,9 @@ screenshots/github-publication.jpg
 node_modules/
 schemas/
 design-pack/
+
+# Python / Streamlit local development
+.venv/
+__pycache__/
+.pytest_cache/
+.streamlit/secrets.toml

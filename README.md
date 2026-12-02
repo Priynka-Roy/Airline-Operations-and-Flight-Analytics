@@ -52,3 +52,7 @@ Executive overview; Airline performance; Airport & route intelligence; Delay & d
 Reporting-carrier coverage differs from marketing-carrier summaries and global flight totals. Routes and operating contexts differ; observed differences do not prove causes. Reported attribution is not independent causal validation. No 2024 baseline, savings or implemented operational improvements are asserted.
 
 [Official BTS archives](https://transtats.bts.gov/PREZIP/) · [2025 reporting directive](https://www.bts.gov/explore-topics-and-geography/modes/aviation/number-39-technical-directive-reporting-time) · [Microsoft PBIP documentation](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview). Original code: MIT; upstream government data retain their source terms.
+
+## Streamlit web app
+
+A Python Streamlit companion is available in `streamlit_app.py`. Deploy this repository's `main` branch on Streamlit Community Cloud, choose `streamlit_app.py` as the main file and Python 3.12 under Advanced settings. No secrets are required. See [Streamlit setup, validation and scope](docs/STREAMLIT_DEPLOYMENT.md).
